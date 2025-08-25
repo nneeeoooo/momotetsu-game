@@ -1,0 +1,1823 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>桃太郎電鉄風ゲーム - 完全版</title>
+    <style>
+        body {
+            margin: 0;
+            padding: 0;
+            font-family: 'Arial', sans-serif;
+            background: linear-gradient(to bottom, #87CEEB, #98FB98);
+            min-height: 100vh;
+            overflow: hidden;
+        }
+
+        .game-container {
+            display: flex;
+            height: 100vh;
+        }
+
+        .game-board {
+            flex: 1;
+            position: relative;
+            background: #4169E1;
+            overflow: auto;
+            width: 100%;
+            height: 100%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .game-content {
+            position: relative;
+            width: 8000px;
+            height: 6000px;
+            background: linear-gradient(to bottom, #87CEEB 0%, #4169E1 50%, #191970 100%);
+            background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 8000 6000'%3E%3C!-- 正確な日本地図と鉄道路線 --%3E%3Cdefs%3E%3ClinearGradient id='landGrad' x1='0%25' y1='0%25' x2='100%25' y2='100%25'%3E%3Cstop offset='0%25' stop-color='%2334C759'/%3E%3Cstop offset='100%25' stop-color='%232D8D3A'/%3E%3C/linearGradient%3E%3ClinearGradient id='railGrad' x1='0%25' y1='0%25' x2='100%25' y2='100%25'%3E%3Cstop offset='0%25' stop-color='%23444'/%3E%3Cstop offset='50%25' stop-color='%23666'/%3E%3Cstop offset='100%25' stop-color='%23444'/%3E%3C/linearGradient%3E%3C/defs%3E%3C!-- 北海道 --%3E%3Cpath d='M1400 800 Q1200 750 1000 800 Q800 850 700 950 Q650 1100 750 1200 Q850 1280 1000 1300 Q1200 1320 1400 1280 Q1600 1240 1750 1150 Q1800 1000 1700 900 Q1550 820 1400 800 Z M1300 900 Q1250 920 1200 950 Q1180 1000 1220 1050 Q1280 1080 1350 1060 Q1400 1020 1380 980 Q1340 940 1300 900 Z' fill='url(%23landGrad)' stroke='%23215A1E' stroke-width='4' opacity='0.95'/%3E%3C!-- 本州 --%3E%3Cpath d='M1600 1600 Q1400 1580 1200 1650 Q1000 1720 900 1850 Q800 2000 850 2150 Q900 2280 1050 2350 Q1200 2400 1400 2380 Q1600 2360 1800 2340 Q2000 2320 2200 2300 Q2400 2280 2600 2250 Q2800 2220 3000 2190 Q3200 2160 3400 2140 Q3600 2120 3800 2110 Q4000 2100 4200 2120 Q4400 2140 4600 2180 Q4800 2220 4900 2350 Q4950 2500 4850 2650 Q4750 2780 4600 2850 Q4400 2920 4200 2950 Q4000 2980 3800 2990 Q3600 3000 3400 2990 Q3200 2980 3000 2950 Q2800 2920 2600 2880 Q2400 2840 2200 2790 Q2000 2740 1800 2680 Q1600 2620 1450 2540 Q1300 2460 1200 2350 Q1100 2240 1150 2100 Q1200 1960 1300 1840 Q1400 1720 1600 1600 Z' fill='url(%23landGrad)' stroke='%23215A1E' stroke-width='4' opacity='0.95'/%3E%3C!-- 四国 --%3E%3Cpath d='M3000 3200 Q2800 3180 2600 3220 Q2400 3260 2300 3380 Q2250 3520 2350 3650 Q2450 3750 2600 3800 Q2800 3820 3000 3800 Q3200 3780 3400 3720 Q3600 3660 3700 3540 Q3750 3400 3650 3280 Q3550 3180 3400 3140 Q3200 3120 3000 3200 Z' fill='url(%23landGrad)' stroke='%23215A1E' stroke-width='4' opacity='0.95'/%3E%3C!-- 九州 --%3E%3Cpath d='M2000 3400 Q1800 3380 1600 3450 Q1400 3520 1300 3650 Q1200 3800 1250 3950 Q1300 4100 1450 4200 Q1600 4280 1800 4300 Q2000 4320 2200 4280 Q2400 4240 2550 4150 Q2700 4060 2750 3900 Q2800 3740 2700 3600 Q2600 3480 2450 3420 Q2300 3380 2150 3390 Q2000 3400 2000 3400 Z' fill='url(%23landGrad)' stroke='%23215A1E' stroke-width='4' opacity='0.95'/%3E%3C!-- 沖縄諸島 --%3E%3Cpath d='M1200 4800 Q1100 4780 1050 4850 Q1020 4920 1070 4980 Q1120 5020 1180 5000 Q1240 4980 1260 4920 Q1280 4860 1240 4810 Q1200 4780 1200 4800 Z' fill='url(%23landGrad)' stroke='%23215A1E' stroke-width='3' opacity='0.95'/%3E%3Cpath d='M1400 4750 Q1320 4730 1280 4780 Q1250 4830 1290 4880 Q1330 4920 1390 4900 Q1450 4880 1470 4830 Q1490 4780 1450 4740 Q1410 4720 1400 4750 Z' fill='url(%23landGrad)' stroke='%23215A1E' stroke-width='3' opacity='0.95'/%3E%3Cpath d='M1050 5000 Q980 4980 950 5020 Q920 5060 960 5100 Q1000 5130 1050 5110 Q1100 5090 1110 5050 Q1120 5010 1080 4980 Q1050 4960 1050 5000 Z' fill='url(%23landGrad)' stroke='%23215A1E' stroke-width='3' opacity='0.95'/%3E%3C!-- 鉄道路線（JR主要路線） --%3E%3C!-- 東海道本線 --%3E%3Cpath d='M2100 2250 Q2200 2500 1800 2600 Q1550 2650 1400 2200' stroke='url(%23railGrad)' stroke-width='4' fill='none' opacity='0.8'/%3E%3C!-- 東北本線 --%3E%3Cpath d='M1500 1650 Q1700 1800 1900 1950 Q2100 2250' stroke='url(%23railGrad)' stroke-width='4' fill='none' opacity='0.8'/%3E%3C!-- 中央本線 --%3E%3Cpath d='M2100 2250 Q2000 2400 1700 2300 Q1550 2500' stroke='url(%23railGrad)' stroke-width='4' fill='none' opacity='0.8'/%3E%3C!-- 山陽本線 --%3E%3Cpath d='M1800 2900 Q1500 2650 1400 2750 Q1350 2850' stroke='url(%23railGrad)' stroke-width='4' fill='none' opacity='0.8'/%3E%3C!-- 九州新幹線 --%3E%3Cpath d='M1900 3650 Q1850 3850 1950 4100' stroke='url(%23railGrad)' stroke-width='5' fill='none' opacity='0.9' stroke-dasharray='10,5'/%3E%3C!-- 四国本線 --%3E%3Cpath d='M2600 3300 Q2700 3500 2550 3450' stroke='url(%23railGrad)' stroke-width='3' fill='none' opacity='0.8'/%3E%3C!-- 北海道本線 --%3E%3Cpath d='M1300 1050 Q1200 950 1150 1280' stroke='url(%23railGrad)' stroke-width='4' fill='none' opacity='0.8'/%3E%3C!-- 装飾的な海の波 --%3E%3Cpath d='M0 2000 Q200 1980 400 2000 Q600 2020 800 2000 Q1000 1980 1200 2000' stroke='%234682B4' stroke-width='2' fill='none' opacity='0.3'/%3E%3Cpath d='M0 3500 Q300 3480 600 3500 Q900 3520 1200 3500 Q1500 3480 1800 3500' stroke='%234682B4' stroke-width='2' fill='none' opacity='0.3'/%3E%3C/svg%3E");
+            background-repeat: no-repeat;
+            background-size: cover;
+            transform-origin: center center;
+            transform: scale(var(--zoom-level, 1));
+            transition: transform 0.3s ease;
+            margin: auto;
+            box-shadow: 0 0 30px rgba(0,0,0,0.5);
+            border-radius: 20px;
+        }
+
+        .city {
+            position: absolute;
+            width: 200px;
+            height: 200px;
+            border-radius: 50%;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            font-weight: bold;
+            color: white;
+            text-shadow: 4px 4px 4px rgba(0,0,0,0.9);
+            cursor: pointer;
+            transition: all 0.3s;
+            border: 8px solid #FFD700;
+            box-shadow: 0 15px 30px rgba(0,0,0,0.8);
+            z-index: 10;
+        }
+        
+        .city-name {
+            font-size: 20px;
+            font-weight: bold;
+            margin-bottom: 2px;
+        }
+        
+        .city-kana {
+            font-size: 12px;
+            opacity: 0.9;
+        }
+
+        .city:hover {
+            transform: scale(1.1);
+            z-index: 200;
+        }
+
+        .city.red { background: #DC143C; }
+        .city.blue { background: #4169E1; }
+        .city.green { background: #32CD32; }
+        .city.yellow { background: #FFD700; color: #333; }
+        .city.purple { background: #9932CC; }
+        .city.orange { background: #FF8C00; }
+        .city.pink { background: #FF69B4; }
+        .city.cyan { background: #00CED1; }
+
+        .player {
+            position: absolute;
+            width: 30px;
+            height: 30px;
+            border-radius: 50%;
+            border: 3px solid white;
+            z-index: 1000;
+            transition: all 0.8s cubic-bezier(0.25, 0.46, 0.45, 0.94);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 14px;
+            font-weight: bold;
+            color: white;
+            text-shadow: 2px 2px 2px rgba(0,0,0,0.8);
+            transform-origin: center center;
+        }
+
+        .player.moving {
+            transform: scale(1.3);
+            box-shadow: 0 6px 20px rgba(255, 215, 0, 0.7), 0 0 25px rgba(255, 215, 0, 0.5);
+            border-color: #FFD700;
+            animation: playerPulse 0.8s ease-in-out;
+            z-index: 1100;
+        }
+
+        .player.player1 { background: #FF1493; }
+        .player.player2 { background: #00CED1; }
+        .player.player3 { background: #32CD32; }
+
+        .player-trail {
+            position: absolute;
+            width: 12px;
+            height: 12px;
+            background: radial-gradient(circle, rgba(255, 215, 0, 0.9) 0%, rgba(255, 165, 0, 0.5) 50%, transparent 100%);
+            border-radius: 50%;
+            z-index: 900;
+            animation: trailFade 2s linear forwards;
+            pointer-events: none;
+        }
+
+        @keyframes playerPulse {
+            0%, 100% {
+                transform: scale(1.3);
+            }
+            50% {
+                transform: scale(1.6);
+            }
+        }
+
+        @keyframes trailFade {
+            0% {
+                opacity: 1;
+                transform: scale(1);
+            }
+            100% {
+                opacity: 0;
+                transform: scale(0.3);
+            }
+        }
+
+        .arrival-effect {
+            position: absolute;
+            width: 60px;
+            height: 60px;
+            border: 3px solid #FFD700;
+            border-radius: 50%;
+            z-index: 950;
+            animation: arrivalRing 1.2s ease-out forwards;
+            pointer-events: none;
+            transform: translate(-50%, -50%);
+        }
+
+        @keyframes arrivalRing {
+            0% {
+                transform: translate(-50%, -50%) scale(0.5);
+                opacity: 1;
+                border-width: 4px;
+            }
+            100% {
+                transform: translate(-50%, -50%) scale(2.5);
+                opacity: 0;
+                border-width: 1px;
+            }
+        }
+
+        .sidebar {
+            width: 400px;
+            background: #2F4F4F;
+            color: white;
+            padding: 20px;
+            box-shadow: -5px 0 15px rgba(0,0,0,0.3);
+            overflow-y: auto;
+        }
+
+        .controls {
+            background: #333;
+            padding: 20px;
+            border-radius: 10px;
+            margin: 20px 0;
+        }
+
+        .nav-controls {
+            display: grid;
+            grid-template-columns: 1fr 1fr 1fr;
+            gap: 10px;
+            margin-bottom: 20px;
+        }
+
+        .nav-button {
+            padding: 15px;
+            background: #FF4500;
+            color: white;
+            border: none;
+            border-radius: 10px;
+            font-size: 18px;
+            font-weight: bold;
+            cursor: pointer;
+            transition: all 0.2s;
+        }
+
+        .nav-button:hover {
+            background: #FF6347;
+            transform: translateY(-2px);
+        }
+
+        .test-button {
+            padding: 10px 20px;
+            background: #32CD32;
+            color: white;
+            border: none;
+            border-radius: 5px;
+            margin: 5px;
+            cursor: pointer;
+        }
+
+        .dice-container {
+            text-align: center;
+            margin-bottom: 20px;
+        }
+
+        .dice {
+            width: 50px;
+            height: 50px;
+            background: white;
+            border: 3px solid #333;
+            border-radius: 10px;
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 20px;
+            font-weight: bold;
+            margin: 0 5px;
+            color: #333;
+        }
+
+        .roll-button, .buy-button {
+            background: #FF4500;
+            color: white;
+            border: none;
+            padding: 12px 25px;
+            border-radius: 8px;
+            font-size: 14px;
+            font-weight: bold;
+            cursor: pointer;
+            transition: all 0.2s;
+            display: block;
+            margin: 10px auto;
+            width: 90%;
+        }
+
+        .buy-button {
+            background: #32CD32;
+        }
+
+        .player-info {
+            background: #4682B4;
+            margin-bottom: 15px;
+            padding: 15px;
+            border-radius: 10px;
+            border: 3px solid #FFD700;
+        }
+
+        .player-info.active {
+            background: #FF6347;
+            animation: pulse 1s infinite;
+        }
+
+        .setup-screen {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(0,0,0,0.8);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            z-index: 1000;
+        }
+
+        .setup-panel {
+            background: white;
+            padding: 40px;
+            border-radius: 20px;
+            text-align: center;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.5);
+        }
+
+        .debug-info {
+            background: #000;
+            color: #0F0;
+            padding: 10px;
+            font-family: monospace;
+            font-size: 12px;
+            max-height: 200px;
+            overflow-y: auto;
+            margin-top: 10px;
+        }
+
+        /* 特別イベント・ランキング用スタイル */
+        .event-message {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(0, 0, 0, 0.8);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            z-index: 2000;
+            animation: fadeIn 0.3s ease;
+        }
+
+        .event-content {
+            background: linear-gradient(135deg, #FFD700, #FFA500);
+            padding: 30px;
+            border-radius: 20px;
+            text-align: center;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.5);
+            border: 3px solid #FF6B35;
+            max-width: 400px;
+        }
+
+        .event-content h3 {
+            margin: 0 0 15px 0;
+            font-size: 20px;
+            color: #8B4513;
+            text-shadow: 1px 1px 2px rgba(255,255,255,0.5);
+        }
+
+        .event-content p {
+            margin: 10px 0;
+            color: #654321;
+            font-weight: bold;
+        }
+
+        .event-result {
+            color: #FF6B35 !important;
+            font-size: 18px;
+            text-shadow: 1px 1px 2px rgba(0,0,0,0.3);
+        }
+
+        .event-content button {
+            margin-top: 15px;
+            padding: 10px 20px;
+            background: #FF6B35;
+            color: white;
+            border: none;
+            border-radius: 10px;
+            font-size: 16px;
+            cursor: pointer;
+            box-shadow: 0 3px 10px rgba(0,0,0,0.3);
+            transition: all 0.2s ease;
+        }
+
+        .event-content button:hover {
+            background: #FF8C65;
+            transform: translateY(-2px);
+        }
+
+        .ranking-display {
+            position: fixed;
+            top: 50%;
+            left: 50%;
+            transform: translate(-50%, -50%);
+            background: linear-gradient(135deg, #4169E1, #87CEEB);
+            padding: 30px;
+            border-radius: 20px;
+            box-shadow: 0 15px 40px rgba(0,0,0,0.4);
+            border: 3px solid #FFD700;
+            z-index: 2000;
+            max-width: 500px;
+            width: 90%;
+        }
+
+        .ranking-display h3 {
+            margin: 0 0 20px 0;
+            text-align: center;
+            color: #FFD700;
+            text-shadow: 2px 2px 4px rgba(0,0,0,0.5);
+            font-size: 24px;
+        }
+
+        .ranking-entry {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            background: rgba(255, 255, 255, 0.2);
+            margin: 10px 0;
+            padding: 15px;
+            border-radius: 10px;
+            border-left: 5px solid #FFD700;
+        }
+
+        .ranking-entry .rank {
+            font-size: 20px;
+            font-weight: bold;
+            min-width: 60px;
+        }
+
+        .ranking-entry .name {
+            font-weight: bold;
+            color: #2F4F4F;
+            flex: 1;
+            margin: 0 15px;
+        }
+
+        .ranking-entry .money {
+            color: #228B22;
+            font-weight: bold;
+            min-width: 120px;
+            text-align: right;
+        }
+
+        .ranking-entry .cities {
+            color: #8B4513;
+            font-size: 12px;
+            min-width: 80px;
+            text-align: right;
+        }
+
+        .ranking-display button {
+            display: block;
+            margin: 20px auto 0;
+            padding: 12px 30px;
+            background: #FF6B35;
+            color: white;
+            border: none;
+            border-radius: 15px;
+            font-size: 16px;
+            cursor: pointer;
+            box-shadow: 0 4px 15px rgba(0,0,0,0.3);
+            transition: all 0.2s ease;
+        }
+
+        .ranking-display button:hover {
+            background: #FF8C65;
+            transform: translateY(-2px);
+        }
+
+        @keyframes fadeIn {
+            from { opacity: 0; transform: scale(0.8); }
+            to { opacity: 1; transform: scale(1); }
+        }
+    </style>
+</head>
+<body>
+    <div class="setup-screen" id="setupScreen">
+        <div class="setup-panel">
+            <h2>🚃 桃太郎電鉄風ゲーム - 完全版</h2>
+            <div>
+                <label>プレイヤー人数: </label>
+                <select id="playerCount">
+                    <option value="2">2人</option>
+                    <option value="3">3人</option>
+                </select>
+            </div>
+            <div class="player-setup">
+                <input type="text" id="player1Name" placeholder="プレイヤー1の名前" value="太郎">
+            </div>
+            <div class="player-setup">
+                <input type="text" id="player2Name" placeholder="プレイヤー2の名前" value="花子">
+            </div>
+            <div class="player-setup" id="player3Setup" style="display: none;">
+                <input type="text" id="player3Name" placeholder="プレイヤー3の名前" value="次郎">
+            </div>
+            <button class="start-game-btn" onclick="startGame()">ゲーム開始</button>
+        </div>
+    </div>
+
+    <div class="game-container">
+        <div class="game-board" id="gameBoard">
+            <div class="game-content" id="gameContent">
+                <!-- 都市とプレイヤーがここに配置される -->
+            </div>
+        </div>
+        
+        <div class="sidebar">
+            <!-- 季節・情報パネル -->
+            <div class="controls" style="background: #1E3A8A; border: 2px solid #3B82F6;">
+                <h3 id="seasonInfo" style="color: #FBBF24; text-align: center;">🌸 春 4月</h3>
+                <div id="gameInfo" style="color: white; font-size: 14px; text-align: center;">
+                    <div>ターン: <span id="turnCounter">1</span></div>
+                    <div>収入ボーナス: <span id="seasonBonus">+20%</span></div>
+                </div>
+            </div>
+            
+            <div id="playerList"></div>
+            
+            <div class="controls">
+                <h3>🎮 地図操作</h3>
+                <div class="nav-controls">
+                    <div></div>
+                    <button class="nav-button" onclick="moveMapSimple(0, -300)">⬆️</button>
+                    <div></div>
+                    <button class="nav-button" onclick="moveMapSimple(-300, 0)">⬅️</button>
+                    <button class="nav-button" onclick="centerMap()" style="font-size: 14px;">🗾 日本中央</button>
+                    <button class="nav-button" onclick="moveMapSimple(300, 0)">➡️</button>
+                    <div></div>
+                    <button class="nav-button" onclick="moveMapSimple(0, 300)">⬇️</button>
+                    <div></div>
+                </div>
+                
+                <div class="zoom-controls">
+                    <h4>📏 ズーム</h4>
+                    <button class="nav-button" onclick="zoomIn()" style="font-size: 18px;">🔍➕</button>
+                    <button class="nav-button" onclick="zoomOut()" style="font-size: 18px;">🔍➖</button>
+                    <button class="nav-button" onclick="resetView()" style="font-size: 12px;">🔄 ビューリセット</button>
+                    <div style="margin-top: 5px; font-size: 12px;">
+                        <span id="zoomLevel">100%</span>
+                    </div>
+                </div>
+                
+                <div>
+                    <button class="test-button" onclick="testMovement()">動作テスト</button>
+                    <button class="test-button" onclick="showCurrentPosition()">位置確認</button>
+                    <button class="test-button" id="musicButton" onclick="toggleMusic()">🎵 音楽ON</button>
+                    <button class="test-button" onclick="showRanking()">🏆 ランキング</button>
+                </div>
+                
+                <div style="margin-top: 10px;">
+                    <button class="test-button" onclick="changeSeason()" style="background: #9333EA;">🗓️ 季節変更</button>
+                    <button class="test-button" onclick="showCityInfo()" style="background: #059669;">ℹ️ 都市情報</button>
+                </div>
+                
+                <div class="dice-container">
+                    <div class="dice" id="dice1">1</div>
+                    <div class="dice" id="dice2">6</div>
+                </div>
+                <button class="roll-button" id="rollButton" onclick="rollDice()">サイコロを振る</button>
+                <button class="buy-button" id="buyButton" onclick="buyCurrentCity()" disabled>物件を購入</button>
+            </div>
+
+            <div id="debugInfo" class="debug-info">
+                デバッグ情報がここに表示されます
+            </div>
+        </div>
+    </div>
+
+    <script>
+        // より多くの日本の都市データ（地理的に精密調整）
+        const cities = [
+            // 北海道（新地図に合わせた正確な配置）
+            {name: '札幌', kana: 'さっぽろ', x: 1300, y: 1050, price: 1500, owner: null, income: 300, color: 'red', prefecture: '北海道'},
+            {name: '函館', kana: 'はこだて', x: 1150, y: 1280, price: 900, owner: null, income: 180, color: 'blue', prefecture: '北海道'},
+            {name: '旭川', kana: 'あさひかわ', x: 1200, y: 950, price: 800, owner: null, income: 160, color: 'green', prefecture: '北海道'},
+            
+            // 東北（本州北部に正確配置）
+            {name: '青森', kana: 'あおもり', x: 1500, y: 1650, price: 800, owner: null, income: 160, color: 'blue', prefecture: '青森県'},
+            {name: '弘前', kana: 'ひろさき', x: 1350, y: 1700, price: 600, owner: null, income: 120, color: 'green', prefecture: '青森県'},
+            
+            {name: '盛岡', kana: 'もりおか', x: 1700, y: 1800, price: 700, owner: null, income: 140, color: 'green', prefecture: '岩手県'},
+            {name: '一関', kana: 'いちのせき', x: 1800, y: 1900, price: 500, owner: null, income: 100, color: 'blue', prefecture: '岩手県'},
+            
+            {name: '仙台', kana: 'せんだい', x: 1900, y: 1950, price: 1200, owner: null, income: 240, color: 'red', prefecture: '宮城県'},
+            {name: '石巻', kana: 'いしのまき', x: 2050, y: 1900, price: 600, owner: null, income: 120, color: 'cyan', prefecture: '宮城県'},
+            
+            {name: '秋田', kana: 'あきた', x: 1400, y: 1850, price: 650, owner: null, income: 130, color: 'orange', prefecture: '秋田県'},
+            {name: '大館', kana: 'おおだて', x: 1300, y: 1800, price: 450, owner: null, income: 90, color: 'purple', prefecture: '秋田県'},
+            
+            {name: '山形', kana: 'やまがた', x: 1650, y: 1950, price: 600, owner: null, income: 120, color: 'purple', prefecture: '山形県'},
+            {name: '米沢', kana: 'よねざわ', x: 1750, y: 2000, price: 500, owner: null, income: 100, color: 'pink', prefecture: '山形県'},
+            
+            {name: '福島', kana: 'ふくしま', x: 1850, y: 2050, price: 750, owner: null, income: 150, color: 'pink', prefecture: '福島県'},
+            {name: '郡山', kana: 'こおりやま', x: 1800, y: 2100, price: 650, owner: null, income: 130, color: 'cyan', prefecture: '福島県'},
+            
+            // 関東（本州中央東部に正確配置）
+            {name: '水戸', kana: 'みと', x: 2200, y: 2100, price: 800, owner: null, income: 160, color: 'cyan', prefecture: '茨城県'},
+            {name: 'つくば', kana: 'つくば', x: 2150, y: 2150, price: 900, owner: null, income: 180, color: 'blue', prefecture: '茨城県'},
+            
+            {name: '宇都宮', kana: 'うつのみや', x: 2000, y: 2100, price: 750, owner: null, income: 150, color: 'yellow', prefecture: '栃木県'},
+            {name: '日光', kana: 'にっこう', x: 1950, y: 2050, price: 600, owner: null, income: 120, color: 'green', prefecture: '栃木県'},
+            
+            {name: '前橋', kana: 'まえばし', x: 1800, y: 2150, price: 700, owner: null, income: 140, color: 'blue', prefecture: '群馬県'},
+            {name: '高崎', kana: 'たかさき', x: 1750, y: 2200, price: 650, owner: null, income: 130, color: 'orange', prefecture: '群馬県'},
+            
+            {name: 'さいたま', kana: 'さいたま', x: 2050, y: 2200, price: 1300, owner: null, income: 260, color: 'green', prefecture: '埼玉県'},
+            {name: '川越', kana: 'かわごえ', x: 1950, y: 2250, price: 800, owner: null, income: 160, color: 'purple', prefecture: '埼玉県'},
+            
+            {name: '千葉', kana: 'ちば', x: 2300, y: 2200, price: 1200, owner: null, income: 240, color: 'orange', prefecture: '千葉県'},
+            {name: '成田', kana: 'なりた', x: 2350, y: 2150, price: 900, owner: null, income: 180, color: 'pink', prefecture: '千葉県'},
+            
+            {name: '東京', kana: 'とうきょう', x: 2100, y: 2250, price: 3000, owner: null, income: 600, color: 'red', prefecture: '東京都'},
+            {name: '新宿', kana: 'しんじゅく', x: 2050, y: 2270, price: 2500, owner: null, income: 500, color: 'red', prefecture: '東京都'},
+            {name: '渋谷', kana: 'しぶや', x: 2150, y: 2270, price: 2200, owner: null, income: 440, color: 'red', prefecture: '東京都'},
+            
+            {name: '横浜', kana: 'よこはま', x: 2100, y: 2330, price: 2000, owner: null, income: 400, color: 'purple', prefecture: '神奈川県'},
+            {name: '鎌倉', kana: 'かまくら', x: 2150, y: 2370, price: 1200, owner: null, income: 240, color: 'cyan', prefecture: '神奈川県'},
+            
+            // 中部（本州中央に正確配置）
+            {name: '新潟', kana: 'にいがた', x: 1600, y: 1950, price: 900, owner: null, income: 180, color: 'pink', prefecture: '新潟県'},
+            {name: '長岡', kana: 'ながおか', x: 1550, y: 2000, price: 650, owner: null, income: 130, color: 'blue', prefecture: '新潟県'},
+            
+            {name: '富山', kana: 'とやま', x: 1400, y: 2200, price: 700, owner: null, income: 140, color: 'cyan', prefecture: '富山県'},
+            {name: '高岡', kana: 'たかおか', x: 1350, y: 2250, price: 550, owner: null, income: 110, color: 'green', prefecture: '富山県'},
+            
+            {name: '金沢', kana: 'かなざわ', x: 1300, y: 2300, price: 850, owner: null, income: 170, color: 'yellow', prefecture: '石川県'},
+            {name: '小松', kana: 'こまつ', x: 1250, y: 2350, price: 600, owner: null, income: 120, color: 'orange', prefecture: '石川県'},
+            
+            {name: '福井', kana: 'ふくい', x: 1200, y: 2400, price: 650, owner: null, income: 130, color: 'blue', prefecture: '福井県'},
+            {name: '敦賀', kana: 'つるが', x: 1150, y: 2450, price: 500, owner: null, income: 100, color: 'purple', prefecture: '福井県'},
+            
+            {name: '甲府', kana: 'こうふ', x: 2000, y: 2400, price: 700, owner: null, income: 140, color: 'green', prefecture: '山梨県'},
+            {name: '富士吉田', kana: 'ふじよしだ', x: 2050, y: 2450, price: 600, owner: null, income: 120, color: 'pink', prefecture: '山梨県'},
+            
+            {name: '長野', kana: 'ながの', x: 1700, y: 2300, price: 800, owner: null, income: 160, color: 'orange', prefecture: '長野県'},
+            {name: '松本', kana: 'まつもと', x: 1650, y: 2350, price: 650, owner: null, income: 130, color: 'cyan', prefecture: '長野県'},
+            
+            {name: '岐阜', kana: 'ぎふ', x: 1550, y: 2500, price: 750, owner: null, income: 150, color: 'purple', prefecture: '岐阜県'},
+            {name: '高山', kana: 'たかやま', x: 1500, y: 2400, price: 600, owner: null, income: 120, color: 'yellow', prefecture: '岐阜県'},
+            
+            {name: '静岡', kana: 'しずおか', x: 2200, y: 2500, price: 1000, owner: null, income: 200, color: 'pink', prefecture: '静岡県'},
+            {name: '浜松', kana: 'はままつ', x: 2100, y: 2550, price: 850, owner: null, income: 170, color: 'blue', prefecture: '静岡県'},
+            
+            {name: '名古屋', kana: 'なごや', x: 1800, y: 2600, price: 1800, owner: null, income: 360, color: 'red', prefecture: '愛知県'},
+            {name: '豊田', kana: 'とよた', x: 1850, y: 2650, price: 1000, owner: null, income: 200, color: 'green', prefecture: '愛知県'},
+            
+            // 近畿（新地図に合わせた正確配置）
+            {name: '津', kana: 'つ', x: 1900, y: 2750, price: 650, owner: null, income: 130, color: 'cyan', prefecture: '三重県'},
+            {name: '伊勢', kana: 'いせ', x: 1850, y: 2800, price: 700, owner: null, income: 140, color: 'orange', prefecture: '三重県'},
+            
+            {name: '大津', kana: 'おおつ', x: 1650, y: 2700, price: 700, owner: null, income: 140, color: 'yellow', prefecture: '滋賀県'},
+            {name: '彦根', kana: 'ひこね', x: 1600, y: 2650, price: 550, owner: null, income: 110, color: 'purple', prefecture: '滋賀県'},
+            
+            {name: '京都', kana: 'きょうと', x: 1700, y: 2750, price: 1600, owner: null, income: 320, color: 'blue', prefecture: '京都府'},
+            {name: '舞鶴', kana: 'まいづる', x: 1650, y: 2600, price: 600, owner: null, income: 120, color: 'pink', prefecture: '京都府'},
+            
+            {name: '大阪', kana: 'おおさか', x: 1800, y: 2900, price: 2200, owner: null, income: 440, color: 'red', prefecture: '大阪府'},
+            {name: '堺', kana: 'さかい', x: 1750, y: 2950, price: 900, owner: null, income: 180, color: 'cyan', prefecture: '大阪府'},
+            
+            {name: '神戸', kana: 'こうべ', x: 1650, y: 2900, price: 1500, owner: null, income: 300, color: 'green', prefecture: '兵庫県'},
+            {name: '姫路', kana: 'ひめじ', x: 1550, y: 2950, price: 800, owner: null, income: 160, color: 'yellow', prefecture: '兵庫県'},
+            
+            {name: '奈良', kana: 'なら', x: 1800, y: 2850, price: 800, owner: null, income: 160, color: 'orange', prefecture: '奈良県'},
+            {name: '橿原', kana: 'かしはら', x: 1850, y: 2900, price: 500, owner: null, income: 100, color: 'blue', prefecture: '奈良県'},
+            
+            {name: '和歌山', kana: 'わかやま', x: 1900, y: 3000, price: 700, owner: null, income: 140, color: 'purple', prefecture: '和歌山県'},
+            {name: '田辺', kana: 'たなべ', x: 1850, y: 3050, price: 450, owner: null, income: 90, color: 'pink', prefecture: '和歌山県'},
+            
+            // 中国・四国（新地図に正確配置）
+            {name: '鳥取', kana: 'とっとり', x: 1350, y: 2500, price: 550, owner: null, income: 110, color: 'pink', prefecture: '鳥取県'},
+            {name: '米子', kana: 'よなご', x: 1300, y: 2550, price: 450, owner: null, income: 90, color: 'cyan', prefecture: '鳥取県'},
+            
+            {name: '松江', kana: 'まつえ', x: 1250, y: 2600, price: 600, owner: null, income: 120, color: 'cyan', prefecture: '島根県'},
+            {name: '出雲', kana: 'いずも', x: 1200, y: 2650, price: 500, owner: null, income: 100, color: 'yellow', prefecture: '島根県'},
+            
+            {name: '岡山', kana: 'おかやま', x: 1500, y: 2650, price: 900, owner: null, income: 180, color: 'yellow', prefecture: '岡山県'},
+            {name: '倉敷', kana: 'くらしき', x: 1450, y: 2700, price: 650, owner: null, income: 130, color: 'blue', prefecture: '岡山県'},
+            
+            {name: '広島', kana: 'ひろしま', x: 1400, y: 2750, price: 1100, owner: null, income: 220, color: 'red', prefecture: '広島県'},
+            {name: '呉', kana: 'くれ', x: 1450, y: 2800, price: 600, owner: null, income: 120, color: 'green', prefecture: '広島県'},
+            
+            {name: '山口', kana: 'やまぐち', x: 1350, y: 2850, price: 750, owner: null, income: 150, color: 'blue', prefecture: '山口県'},
+            {name: '下関', kana: 'しものせき', x: 1300, y: 2900, price: 650, owner: null, income: 130, color: 'orange', prefecture: '山口県'},
+            
+            {name: '徳島', kana: 'とくしま', x: 2750, y: 3350, price: 650, owner: null, income: 130, color: 'green', prefecture: '徳島県'},
+            {name: '鳴門', kana: 'なると', x: 2800, y: 3300, price: 500, owner: null, income: 100, color: 'purple', prefecture: '徳島県'},
+            
+            {name: '高松', kana: 'たかまつ', x: 2600, y: 3300, price: 700, owner: null, income: 140, color: 'orange', prefecture: '香川県'},
+            {name: '丸亀', kana: 'まるがめ', x: 2550, y: 3350, price: 450, owner: null, income: 90, color: 'pink', prefecture: '香川県'},
+            
+            {name: '松山', kana: 'まつやま', x: 2500, y: 3400, price: 800, owner: null, income: 160, color: 'purple', prefecture: '愛媛県'},
+            {name: '今治', kana: 'いまばり', x: 2550, y: 3450, price: 550, owner: null, income: 110, color: 'cyan', prefecture: '愛媛県'},
+            
+            {name: '高知', kana: 'こうち', x: 2700, y: 3500, price: 600, owner: null, income: 120, color: 'pink', prefecture: '高知県'},
+            {name: '南国', kana: 'なんこく', x: 2750, y: 3550, price: 400, owner: null, income: 80, color: 'yellow', prefecture: '高知県'},
+            
+            // 九州（新地図に正確配置）
+            {name: '福岡', kana: 'ふくおか', x: 1900, y: 3650, price: 1300, owner: null, income: 260, color: 'red', prefecture: '福岡県'},
+            {name: '北九州', kana: 'きたきゅうしゅう', x: 1950, y: 3600, price: 900, owner: null, income: 180, color: 'blue', prefecture: '福岡県'},
+            
+            {name: '佐賀', kana: 'さが', x: 1750, y: 3700, price: 550, owner: null, income: 110, color: 'cyan', prefecture: '佐賀県'},
+            {name: '唐津', kana: 'からつ', x: 1700, y: 3650, price: 400, owner: null, income: 80, color: 'green', prefecture: '佐賀県'},
+            
+            {name: '長崎', kana: 'ながさき', x: 1600, y: 3800, price: 700, owner: null, income: 140, color: 'yellow', prefecture: '長崎県'},
+            {name: '佐世保', kana: 'させぼ', x: 1650, y: 3750, price: 550, owner: null, income: 110, color: 'orange', prefecture: '長崎県'},
+            
+            {name: '熊本', kana: 'くまもと', x: 1850, y: 3850, price: 850, owner: null, income: 170, color: 'blue', prefecture: '熊本県'},
+            {name: '八代', kana: 'やつしろ', x: 1800, y: 3900, price: 500, owner: null, income: 100, color: 'purple', prefecture: '熊本県'},
+            
+            {name: '大分', kana: 'おおいた', x: 2050, y: 3750, price: 750, owner: null, income: 150, color: 'green', prefecture: '大分県'},
+            {name: '別府', kana: 'べっぷ', x: 2100, y: 3700, price: 600, owner: null, income: 120, color: 'pink', prefecture: '大分県'},
+            
+            {name: '宮崎', kana: 'みやざき', x: 2000, y: 3950, price: 650, owner: null, income: 130, color: 'orange', prefecture: '宮崎県'},
+            {name: '延岡', kana: 'のべおか', x: 2050, y: 3900, price: 450, owner: null, income: 90, color: 'cyan', prefecture: '宮崎県'},
+            
+            {name: '鹿児島', kana: 'かごしま', x: 1950, y: 4100, price: 800, owner: null, income: 160, color: 'purple', prefecture: '鹿児島県'},
+            {name: '指宿', kana: 'いぶすき', x: 1900, y: 4150, price: 500, owner: null, income: 100, color: 'yellow', prefecture: '鹿児島県'},
+            
+            {name: '那覇', kana: 'なは', x: 1250, y: 4850, price: 900, owner: null, income: 180, color: 'pink', prefecture: '沖縄県'},
+            {name: '宜野湾', kana: 'ぎのわん', x: 1350, y: 4800, price: 600, owner: null, income: 120, color: 'blue', prefecture: '沖縄県'}
+        ];
+
+        let players = [];
+        let currentPlayerIndex = 0;
+        let turn = 1;
+        let gameStarted = false;
+        let audioContext = null;
+        let isPlaying = false;
+        let currentZoom = 1.0;
+        const minZoom = 0.3;
+        const maxZoom = 3.0;
+        const zoomStep = 0.2;
+        let currentOscillators = [];
+        let masterGain = null;
+        let musicTimeout = null;
+        let currentTrackIndex = 0;
+        let isRandomMode = true;
+        
+        // 季節システム
+        let currentSeason = 'spring'; // spring, summer, autumn, winter
+        let currentMonth = 4; // 1-12
+        let dayCounter = 1;
+        
+        const seasons = {
+            spring: {name: '春', emoji: '🌸', months: [3, 4, 5], bonus: 1.2},
+            summer: {name: '夏', emoji: '🌞', months: [6, 7, 8], bonus: 1.3},
+            autumn: {name: '秋', emoji: '🍁', months: [9, 10, 11], bonus: 1.1},
+            winter: {name: '冬', emoji: '❄️', months: [12, 1, 2], bonus: 0.9}
+        };
+        
+        // 地域特産品システム
+        const regionalSpecialties = {
+            '北海道': {items: ['カニ', '牛乳', 'ジャガイモ', 'とうもろこし'], bonus: 1.4},
+            '東北': {items: ['りんご', '米', 'さくらんぼ', '牛タン'], bonus: 1.2},
+            '関東': {items: ['醤油', '納豆', '東京バナナ', 'もんじゃ焼き'], bonus: 1.5},
+            '中部': {items: ['味噌', 'うなぎ', '富士山グッズ', 'ほうとう'], bonus: 1.3},
+            '関西': {items: ['たこ焼き', 'お好み焼き', '和牛', '抹茶'], bonus: 1.4},
+            '中国': {items: ['牡蠣', 'もみじ饅頭', '山口地酒', 'ふぐ'], bonus: 1.2},
+            '四国': {items: ['うどん', 'みかん', '鰹のたたき', 'すだち'], bonus: 1.1},
+            '九州': {items: ['明太子', 'ラーメン', '焼酎', 'カステラ'], bonus: 1.3},
+            '沖縄': {items: ['泡盛', 'ちんすこう', 'シーサー', 'ゴーヤ'], bonus: 1.6}
+        };
+        
+        // 観光地システム
+        const touristAttractions = {
+            '札幌': {attraction: '雪まつり', season: 'winter', bonus: 2000},
+            '東京': {attraction: '東京タワー・スカイツリー', season: 'all', bonus: 1500},
+            '京都': {attraction: '清水寺・金閣寺', season: 'spring', bonus: 2200},
+            '大阪': {attraction: 'USJ・道頓堀', season: 'all', bonus: 1800},
+            '広島': {attraction: '厳島神社', season: 'autumn', bonus: 1600},
+            '福岡': {attraction: '太宰府天満宮', season: 'all', bonus: 1200},
+            '那覇': {attraction: '首里城・美ら海水族館', season: 'summer', bonus: 2500}
+        };
+        
+        // 革新的特別イベントシステム
+        let specialEvents = [
+            // 季節イベント
+            {
+                name: "🌸 桜祭り",
+                description: "桜の季節！花見客でにぎわっています",
+                effect: (player) => {
+                    const bonus = Math.floor(Math.random() * 800) + 500;
+                    player.money += bonus;
+                    return `花見客のおかげで${bonus}円の収入！`;
+                },
+                probability: 0.2,
+                season: 'spring'
+            },
+            {
+                name: "🎆 夏祭り",
+                description: "夏の風物詩！花火大会が開催中",
+                effect: (player) => {
+                    const bonus = Math.floor(Math.random() * 1000) + 600;
+                    player.money += bonus;
+                    return `夏祭りで${bonus}円の売上！`;
+                },
+                probability: 0.25,
+                season: 'summer'
+            },
+            {
+                name: "🍁 紅葉狩り",
+                description: "美しい紅葉に観光客が集まっています",
+                effect: (player) => {
+                    const bonus = Math.floor(Math.random() * 600) + 400;
+                    player.money += bonus;
+                    return `紅葉観光で${bonus}円の収入！`;
+                },
+                probability: 0.18,
+                season: 'autumn'
+            },
+            {
+                name: "❄️ 雪景色",
+                description: "雪化粧した美しい景色に感動",
+                effect: (player) => {
+                    const bonus = Math.floor(Math.random() * 400) + 300;
+                    player.money += bonus;
+                    return `冬の観光で${bonus}円の収入`;
+                },
+                probability: 0.15,
+                season: 'winter'
+            },
+            // 地域特産品イベント
+            {
+                name: "🍎 特産品発見",
+                description: "この地域の名産品を発見しました！",
+                effect: (player) => {
+                    const city = cities[player.position];
+                    const region = getRegionByPrefecture(city.prefecture);
+                    const specialty = regionalSpecialties[region];
+                    if (specialty) {
+                        const item = specialty.items[Math.floor(Math.random() * specialty.items.length)];
+                        const bonus = Math.floor((Math.random() * 500 + 300) * specialty.bonus);
+                        player.money += bonus;
+                        return `${item}を発見！${bonus}円で販売成功！`;
+                    }
+                    return '特産品を発見して500円の収入！';
+                },
+                probability: 0.15,
+                season: 'all'
+            },
+            // 観光地イベント
+            {
+                name: "📷 観光地ボーナス",
+                description: "有名な観光地で記念撮影サービス！",
+                effect: (player) => {
+                    const city = cities[player.position];
+                    const attraction = touristAttractions[city.name];
+                    if (attraction && (attraction.season === 'all' || attraction.season === currentSeason)) {
+                        player.money += attraction.bonus;
+                        return `${attraction.attraction}で${attraction.bonus}円の観光収入！`;
+                    } else {
+                        const bonus = Math.floor(Math.random() * 300) + 200;
+                        player.money += bonus;
+                        return `観光案内で${bonus}円の収入！`;
+                    }
+                },
+                probability: 0.12,
+                season: 'all'
+            },
+            // 既存イベント（改良版）
+            {
+                name: "🎁 福袋発見",
+                description: "運良く福袋を発見！",
+                effect: (player) => {
+                    const seasonBonus = seasons[currentSeason].bonus;
+                    const bonus = Math.floor((Math.random() * 1000 + 200) * seasonBonus);
+                    player.money += bonus;
+                    return `${seasons[currentSeason].emoji} 季節ボーナス付きで${bonus}円を獲得！`;
+                },
+                probability: 0.10,
+                season: 'all'
+            },
+            {
+                name: "⚡ 交通トラブル",
+                description: "交通機関にトラブルが発生...",
+                effect: (player) => {
+                    const loss = Math.floor(Math.random() * 200) + 100;
+                    player.money = Math.max(0, player.money - loss);
+                    return `交通費として${loss}円の出費...`;
+                },
+                probability: 0.08,
+                season: 'all'
+            },
+            {
+                name: "🌟 ラッキーデー",
+                description: "今日はついてる日！",
+                effect: (player) => {
+                    const currentCity = cities[player.position];
+                    const seasonBonus = seasons[currentSeason].bonus;
+                    const bonus = Math.floor(currentCity.income * 1.5 * seasonBonus);
+                    player.money += bonus;
+                    return `${currentCity.name}で${seasons[currentSeason].emoji}特別収入${bonus}円！`;
+                },
+                probability: 0.12,
+                season: 'all'
+            }
+        ];
+        
+        let bonusStations = [
+            { cityIndex: 0, name: "🏆 札幌グルメボーナス", bonus: 800, visited: false },
+            { cityIndex: 20, name: "🗼 東京タワーボーナス", bonus: 1200, visited: false },
+            { cityIndex: 40, name: "🏯 大阪城ボーナス", bonus: 1000, visited: false },
+            { cityIndex: 60, name: "⛩️ 広島平和ボーナス", bonus: 900, visited: false },
+            { cityIndex: 80, name: "🌺 沖縄リゾートボーナス", bonus: 700, visited: false }
+        ];
+        
+        let playerStats = {};
+
+        // 季節・地域支援関数
+        function getRegionByPrefecture(prefecture) {
+            const regionMapping = {
+                '北海道': '北海道',
+                '青森県': '東北', '岩手県': '東北', '宮城県': '東北', '秋田県': '東北', '山形県': '東北', '福島県': '東北',
+                '茨城県': '関東', '栃木県': '関東', '群馬県': '関東', '埼玉県': '関東', '千葉県': '関東', '東京都': '関東', '神奈川県': '関東',
+                '新潟県': '中部', '富山県': '中部', '石川県': '中部', '福井県': '中部', '山梨県': '中部', '長野県': '中部', '岐阜県': '中部', '静岡県': '中部', '愛知県': '中部',
+                '三重県': '関西', '滋賀県': '関西', '京都府': '関西', '大阪府': '関西', '兵庫県': '関西', '奈良県': '関西', '和歌山県': '関西',
+                '鳥取県': '中国', '島根県': '中国', '岡山県': '中国', '広島県': '中国', '山口県': '中国',
+                '徳島県': '四国', '香川県': '四国', '愛媛県': '四国', '高知県': '四国',
+                '福岡県': '九州', '佐賀県': '九州', '長崎県': '九州', '熊本県': '九州', '大分県': '九州', '宮崎県': '九州', '鹿児島県': '九州',
+                '沖縄県': '沖縄'
+            };
+            return regionMapping[prefecture] || '関東';
+        }
+
+        function updateSeason() {
+            // 3ターンごとに1ヶ月進む
+            if (turn % 3 === 0) {
+                currentMonth = ((currentMonth % 12) + 1);
+                if (currentMonth >= 3 && currentMonth <= 5) {
+                    currentSeason = 'spring';
+                } else if (currentMonth >= 6 && currentMonth <= 8) {
+                    currentSeason = 'summer';
+                } else if (currentMonth >= 9 && currentMonth <= 11) {
+                    currentSeason = 'autumn';
+                } else {
+                    currentSeason = 'winter';
+                }
+                
+                // 季節変更の通知
+                showSeasonChangeMessage();
+                debug(`季節が変わりました: ${seasons[currentSeason].name} (${currentMonth}月)`);
+            }
+        }
+
+        function showSeasonChangeMessage() {
+            const season = seasons[currentSeason];
+            showEventMessage(
+                `${season.emoji} 季節変更`,
+                `${season.name}になりました！`,
+                `収入ボーナス: ${Math.round((season.bonus - 1) * 100)}%`
+            );
+        }
+
+        function getSeasonalEvents() {
+            return specialEvents.filter(event => 
+                event.season === 'all' || event.season === currentSeason
+            );
+        }
+
+        // デバッグ機能
+        function debug(message) {
+            const debugInfo = document.getElementById('debugInfo');
+            const timestamp = new Date().toLocaleTimeString();
+            debugInfo.innerHTML += `[${timestamp}] ${message}\n`;
+            debugInfo.scrollTop = debugInfo.scrollHeight;
+            console.log(message);
+        }
+
+        // 地図操作用の変数
+        let mapOffsetX = 0;
+        let mapOffsetY = 0;
+        const maxMapOffsetX = 2000;
+        const maxMapOffsetY = 1500;
+
+        // 改良された地図移動関数
+        function moveMapSimple(deltaX, deltaY) {
+            debug(`移動開始: deltaX=${deltaX}, deltaY=${deltaY}`);
+            
+            const gameContent = document.getElementById('gameContent');
+            if (!gameContent) {
+                debug('エラー: gameContent要素が見つかりません');
+                return;
+            }
+            
+            // オフセットを更新（範囲制限付き）
+            mapOffsetX = Math.max(-maxMapOffsetX, Math.min(maxMapOffsetX, mapOffsetX + deltaX));
+            mapOffsetY = Math.max(-maxMapOffsetY, Math.min(maxMapOffsetY, mapOffsetY + deltaY));
+            
+            debug(`新しいオフセット: X=${mapOffsetX}, Y=${mapOffsetY}`);
+            
+            // トランスフォームを適用
+            applyMapTransform();
+            
+            debug(`移動完了: オフセット X=${mapOffsetX}, Y=${mapOffsetY}`);
+        }
+
+        // マップトランスフォーム適用関数
+        function applyMapTransform() {
+            const gameContent = document.getElementById('gameContent');
+            if (gameContent) {
+                const transform = `translate(${mapOffsetX}px, ${mapOffsetY}px) scale(${currentZoom})`;
+                gameContent.style.transform = transform;
+                debug(`トランスフォーム適用: ${transform}`);
+            }
+        }
+
+        function centerOnPlayer() {
+            if (!gameStarted || players.length === 0) {
+                debug('ゲームが開始されていないか、プレイヤーがいません');
+                centerMap(); // ゲーム開始前は地図中央を表示
+                return;
+            }
+            
+            const player = players[currentPlayerIndex];
+            const city = cities[player.position];
+            const gameBoard = document.getElementById('gameBoard');
+            
+            // プレイヤー位置を中央に配置するオフセットを計算
+            const centerX = -(city.x - gameBoard.clientWidth / 2);
+            const centerY = -(city.y - gameBoard.clientHeight / 2);
+            
+            mapOffsetX = Math.max(-maxMapOffsetX, Math.min(maxMapOffsetX, centerX));
+            mapOffsetY = Math.max(-maxMapOffsetY, Math.min(maxMapOffsetY, centerY));
+            
+            applyMapTransform();
+            
+            debug(`プレイヤー${currentPlayerIndex + 1}を中央表示: ${city.name}(${city.x}, ${city.y})`);
+        }
+
+        // マップを中央に配置する関数
+        function centerMap() {
+            mapOffsetX = 0;
+            mapOffsetY = 0;
+            applyMapTransform();
+            debug('マップを中央に配置しました');
+        }
+
+        function testMovement() {
+            debug('=== 動作テスト開始 ===');
+            const gameBoard = document.getElementById('gameBoard');
+            debug(`ゲームボード要素: ${gameBoard ? '見つかりました' : '見つかりません'}`);
+            debug(`スクロール可能サイズ: ${gameBoard.scrollWidth} x ${gameBoard.scrollHeight}`);
+            debug(`表示サイズ: ${gameBoard.clientWidth} x ${gameBoard.clientHeight}`);
+            debug(`現在のスクロール位置: (${gameBoard.scrollLeft}, ${gameBoard.scrollTop})`);
+            
+            // テスト移動
+            const testX = 100;
+            const testY = 100;
+            gameBoard.scrollLeft += testX;
+            gameBoard.scrollTop += testY;
+            debug(`テスト移動実行: +${testX}, +${testY}`);
+            debug(`移動後の位置: (${gameBoard.scrollLeft}, ${gameBoard.scrollTop})`);
+        }
+
+        function showCurrentPosition() {
+            const gameBoard = document.getElementById('gameBoard');
+            debug(`現在の表示位置: (${gameBoard.scrollLeft}, ${gameBoard.scrollTop})`);
+            
+            if (gameStarted && players.length > 0) {
+                const player = players[currentPlayerIndex];
+                const city = cities[player.position];
+                debug(`現在のプレイヤー: ${player.name} - ${city.name}(${city.x}, ${city.y})`);
+            }
+        }
+
+        function updateZoomDisplay() {
+            const zoomLevelElement = document.getElementById('zoomLevel');
+            zoomLevelElement.textContent = Math.round(currentZoom * 100) + '%';
+            applyMapTransform(); // ズーム変更時にトランスフォームを再適用
+        }
+
+        function zoomIn() {
+            if (currentZoom < maxZoom) {
+                currentZoom = Math.min(currentZoom + zoomStep, maxZoom);
+                updateZoomDisplay();
+                debug(`ズームイン: ${Math.round(currentZoom * 100)}%`);
+            }
+        }
+
+        function zoomOut() {
+            if (currentZoom > minZoom) {
+                currentZoom = Math.max(currentZoom - zoomStep, minZoom);
+                updateZoomDisplay();
+                debug(`ズームアウト: ${Math.round(currentZoom * 100)}%`);
+            }
+        }
+
+        function resetZoom() {
+            currentZoom = 1.0;
+            updateZoomDisplay();
+            debug('ズームリセット: 100%');
+        }
+
+        // ビュー全体をリセットする関数
+        function resetView() {
+            currentZoom = 1.0;
+            mapOffsetX = 0;
+            mapOffsetY = 0;
+            updateZoomDisplay();
+            debug('ビューリセット: ズーム100%, 中央配置');
+        }
+
+        // 革新的特別イベント発生システム
+        function triggerSpecialEvent(player) {
+            // 季節に適したイベントのみを取得
+            const availableEvents = getSeasonalEvents();
+            const random = Math.random();
+            let cumulativeProbability = 0;
+            
+            for (const event of availableEvents) {
+                // 季節ボーナスを適用した確率計算
+                let adjustedProbability = event.probability;
+                if (event.season === currentSeason) {
+                    adjustedProbability *= 1.5; // 現在の季節のイベントは1.5倍発生しやすい
+                }
+                
+                cumulativeProbability += adjustedProbability;
+                if (random <= cumulativeProbability) {
+                    const result = event.effect(player);
+                    showEventMessage(event.name, event.description, result);
+                    debug(`${seasons[currentSeason].emoji} 特別イベント発生: ${event.name}`);
+                    
+                    // プレイヤー統計を更新
+                    if (playerStats[player.name]) {
+                        playerStats[player.name].specialEventsTriggered++;
+                    }
+                    return true;
+                }
+            }
+            return false;
+        }
+
+        // ボーナス駅チェック
+        function checkBonusStation(player) {
+            const bonusStation = bonusStations.find(station => 
+                station.cityIndex === player.position && !station.visited
+            );
+            
+            if (bonusStation) {
+                bonusStation.visited = true;
+                player.money += bonusStation.bonus;
+                showEventMessage(
+                    bonusStation.name, 
+                    "特別な場所を発見しました！", 
+                    `${bonusStation.bonus}円のボーナスを獲得！`
+                );
+                debug(`ボーナス駅訪問: ${bonusStation.name}`);
+                return true;
+            }
+            return false;
+        }
+
+        // イベントメッセージ表示
+        function showEventMessage(title, description, result) {
+            const messageDiv = document.createElement('div');
+            messageDiv.className = 'event-message';
+            messageDiv.innerHTML = `
+                <div class="event-content">
+                    <h3>${title}</h3>
+                    <p>${description}</p>
+                    <p class="event-result">${result}</p>
+                    <button onclick="this.parentElement.parentElement.remove()">OK</button>
+                </div>
+            `;
+            document.body.appendChild(messageDiv);
+            
+            // 5秒後に自動で閉じる
+            setTimeout(() => {
+                if (messageDiv.parentNode) {
+                    messageDiv.remove();
+                }
+            }, 5000);
+        }
+
+        // プレイヤー統計更新
+        function updatePlayerStats(player) {
+            if (!playerStats[player.name]) {
+                playerStats[player.name] = {
+                    totalEarnings: 0,
+                    citiesVisited: new Set(),
+                    turnsPlayed: 0,
+                    specialEventsTriggered: 0
+                };
+            }
+            
+            const stats = playerStats[player.name];
+            stats.citiesVisited.add(player.position);
+            stats.turnsPlayed++;
+        }
+
+        // ランキング表示
+        function showRanking() {
+            const ranking = players
+                .slice()
+                .sort((a, b) => b.money - a.money)
+                .map((player, index) => {
+                    const stats = playerStats[player.name] || { citiesVisited: new Set(), turnsPlayed: 0 };
+                    return {
+                        rank: index + 1,
+                        name: player.name,
+                        money: player.money,
+                        citiesCount: stats.citiesVisited.size
+                    };
+                });
+            
+            let rankingHTML = '<div class="ranking-display"><h3>🏆 現在のランキング</h3>';
+            ranking.forEach(entry => {
+                const medal = entry.rank === 1 ? '🥇' : entry.rank === 2 ? '🥈' : entry.rank === 3 ? '🥉' : `${entry.rank}位`;
+                rankingHTML += `
+                    <div class="ranking-entry">
+                        <span class="rank">${medal}</span>
+                        <span class="name">${entry.name}</span>
+                        <span class="money">${entry.money.toLocaleString()}円</span>
+                        <span class="cities">${entry.citiesCount}都市訪問</span>
+                    </div>
+                `;
+            });
+            rankingHTML += '<button onclick="this.parentElement.remove()">閉じる</button></div>';
+            
+            const rankingDiv = document.createElement('div');
+            rankingDiv.innerHTML = rankingHTML;
+            document.body.appendChild(rankingDiv);
+        }
+
+        // プレイヤー設定
+        document.getElementById('playerCount').addEventListener('change', function() {
+            const count = parseInt(this.value);
+            const player3Setup = document.getElementById('player3Setup');
+            if (count === 3) {
+                player3Setup.style.display = 'block';
+            } else {
+                player3Setup.style.display = 'none';
+            }
+        });
+
+        function startGame() {
+            const playerCount = parseInt(document.getElementById('playerCount').value);
+            const player1Name = document.getElementById('player1Name').value.trim() || 'プレイヤー1';
+            const player2Name = document.getElementById('player2Name').value.trim() || 'プレイヤー2';
+            const player3Name = document.getElementById('player3Name').value.trim() || 'プレイヤー3';
+
+            players = [
+                {name: player1Name, money: 15000, position: 26, properties: [], color: 'player1'}, // 東京からスタート
+                {name: player2Name, money: 15000, position: 27, properties: [], color: 'player2'}
+            ];
+
+            if (playerCount === 3) {
+                players.push({name: player3Name, money: 15000, position: 27, properties: [], color: 'player3'});
+            }
+
+            document.getElementById('setupScreen').style.display = 'none';
+            initializeGame();
+            gameStarted = true;
+        }
+
+        function initializeGame() {
+            debug('ゲーム初期化開始');
+            createGameBoard();
+            updatePlayerInfo();
+            updateTurnInfo();
+            updateSeasonDisplay(); // 季節表示を初期化
+            updateCurrentCityInfo();
+            
+            // 地図をプレイヤーの位置に移動
+            setTimeout(() => {
+                centerOnPlayer();
+            }, 500);
+            
+            debug('ゲーム初期化完了 - 革新的機能を含む完全版');
+        }
+
+        function createGameBoard() {
+            const gameContent = document.getElementById('gameContent');
+            gameContent.innerHTML = '';
+            
+            // 都市を配置
+            cities.forEach((city, index) => {
+                const cityElement = document.createElement('div');
+                cityElement.className = `city ${city.color}`;
+                cityElement.style.left = city.x + 'px';
+                cityElement.style.top = city.y + 'px';
+                
+                const nameElement = document.createElement('div');
+                nameElement.className = 'city-name';
+                nameElement.textContent = city.name;
+                
+                const kanaElement = document.createElement('div');
+                kanaElement.className = 'city-kana';
+                kanaElement.textContent = city.kana || '';
+                
+                cityElement.appendChild(nameElement);
+                if (city.kana) cityElement.appendChild(kanaElement);
+                
+                cityElement.addEventListener('click', () => buyProperty(index));
+                gameContent.appendChild(cityElement);
+            });
+
+            // プレイヤーを配置
+            players.forEach((player, index) => {
+                const playerElement = document.createElement('div');
+                playerElement.className = `player ${player.color}`;
+                playerElement.id = `player${index}`;
+                playerElement.textContent = index + 1;
+                updatePlayerPosition(index);
+                gameContent.appendChild(playerElement);
+            });
+            
+            debug(`ゲームボード作成完了: 都市${cities.length}個, プレイヤー${players.length}人`);
+        }
+
+        function updatePlayerPosition(playerIndex) {
+            const player = players[playerIndex];
+            const city = cities[player.position];
+            const playerElement = document.getElementById(`player${playerIndex}`);
+            
+            if (playerElement && city) {
+                const offset = playerIndex * 40;
+                playerElement.style.left = (city.x + 30 + offset) + 'px';
+                playerElement.style.top = (city.y + 30) + 'px';
+            }
+        }
+
+        // ゲーム機能の実装（簡略版）
+        function rollDice() {
+            if (!gameStarted) return;
+            
+            const dice1 = Math.floor(Math.random() * 6) + 1;
+            const dice2 = Math.floor(Math.random() * 6) + 1;
+            const total = dice1 + dice2;
+            
+            document.getElementById('dice1').textContent = dice1;
+            document.getElementById('dice2').textContent = dice2;
+            
+            debug(`${players[currentPlayerIndex].name}がサイコロを振りました: ${dice1} + ${dice2} = ${total}`);
+            
+            setTimeout(() => {
+                movePlayer(currentPlayerIndex, total);
+            }, 1000);
+        }
+
+        function movePlayer(playerIndex, steps) {
+            const player = players[playerIndex];
+            let newPosition = (player.position + steps) % cities.length;
+            
+            // 移動アニメーション開始
+            const playerElement = document.getElementById(`player${playerIndex}`);
+            playerElement.classList.add('moving');
+            
+            // 移動軌跡を作成
+            createMovementTrail(player.position, newPosition, playerIndex);
+            
+            player.position = newPosition;
+            updatePlayerPosition(playerIndex);
+            
+            // 到着エフェクトを作成
+            setTimeout(() => {
+                createArrivalEffect(newPosition);
+                playerElement.classList.remove('moving');
+            }, 600);
+            
+            const city = cities[newPosition];
+            debug(`${player.name}が${city.name}に到着しました`);
+            
+            // プレイヤー統計を更新
+            updatePlayerStats(player);
+            
+            // ボーナス駅チェック（特別イベントより先に処理）
+            const bonusReceived = checkBonusStation(player);
+            
+            // 特別イベント発生チェック（ボーナス駅でない場合のみ、25%の確率）
+            if (!bonusReceived && Math.random() < 0.25) {
+                triggerSpecialEvent(player);
+            }
+            
+            updateCurrentCityInfo();
+            updateBuyButton();
+            
+            // 次のターン
+            currentPlayerIndex = (currentPlayerIndex + 1) % players.length;
+            if (currentPlayerIndex === 0) {
+                turn++;
+                updateSeason(); // 季節更新チェック
+            }
+            
+            updateTurnInfo();
+            updateSeasonDisplay();
+            centerOnPlayer();
+        }
+
+        // 移動軌跡を作成する関数
+        function createMovementTrail(fromPosition, toPosition, playerIndex) {
+            const fromCity = cities[fromPosition];
+            const toCity = cities[toPosition];
+            const gameContent = document.getElementById('gameContent');
+            
+            // 中間点を計算して軌跡を作成
+            const steps = 8;
+            for (let i = 1; i <= steps; i++) {
+                const ratio = i / steps;
+                const x = fromCity.x + (toCity.x - fromCity.x) * ratio;
+                const y = fromCity.y + (toCity.y - fromCity.y) * ratio;
+                
+                setTimeout(() => {
+                    const trail = document.createElement('div');
+                    trail.className = 'player-trail';
+                    trail.style.left = (x + 30) + 'px';
+                    trail.style.top = (y + 30) + 'px';
+                    gameContent.appendChild(trail);
+                    
+                    // 軌跡を自動削除
+                    setTimeout(() => {
+                        if (trail.parentNode) {
+                            trail.remove();
+                        }
+                    }, 2000);
+                }, i * 100);
+            }
+        }
+
+        // 到着エフェクトを作成する関数
+        function createArrivalEffect(cityIndex) {
+            const city = cities[cityIndex];
+            const gameContent = document.getElementById('gameContent');
+            
+            const effect = document.createElement('div');
+            effect.className = 'arrival-effect';
+            effect.style.left = (city.x + 30) + 'px';
+            effect.style.top = (city.y + 30) + 'px';
+            gameContent.appendChild(effect);
+            
+            // エフェクトを自動削除
+            setTimeout(() => {
+                if (effect.parentNode) {
+                    effect.remove();
+                }
+            }, 1200);
+        }
+
+        function buyProperty(cityIndex) {
+            // 物件購入の実装は簡略化
+            debug(`都市${cities[cityIndex].name}がクリックされました`);
+        }
+
+        function buyCurrentCity() {
+            if (!gameStarted) return;
+            
+            const player = players[currentPlayerIndex];
+            const city = cities[player.position];
+            
+            if (city.owner === null && player.money >= city.price) {
+                city.owner = currentPlayerIndex;
+                player.money -= city.price;
+                player.properties.push(player.position);
+                
+                debug(`${player.name}が${city.name}を購入しました`);
+                updatePlayerInfo();
+                updateCurrentCityInfo();
+                updateBuyButton();
+            }
+        }
+
+        function updatePlayerInfo() {
+            const playerList = document.getElementById('playerList');
+            playerList.innerHTML = '';
+            
+            players.forEach((player, index) => {
+                const playerDiv = document.createElement('div');
+                playerDiv.className = 'player-info' + (index === currentPlayerIndex ? ' active' : '');
+                
+                const propertyList = player.properties.map(propIndex => cities[propIndex].name).join(', ');
+                const income = player.properties.reduce((sum, propIndex) => sum + cities[propIndex].income, 0);
+                
+                playerDiv.innerHTML = `
+                    <div class="player-name">${player.name}</div>
+                    <div class="money">💰 ${player.money.toLocaleString()}円</div>
+                    <div class="money">📈 収入: ${income.toLocaleString()}円/ターン</div>
+                    <div class="properties">所有: ${propertyList || 'なし'} (${player.properties.length}件)</div>
+                `;
+                
+                playerList.appendChild(playerDiv);
+            });
+        }
+
+        function updateTurnInfo() {
+            const turnCounterElement = document.getElementById('turnCounter');
+            if (turnCounterElement) {
+                turnCounterElement.textContent = turn;
+            }
+        }
+
+        function updateSeasonDisplay() {
+            const seasonInfoElement = document.getElementById('seasonInfo');
+            const seasonBonusElement = document.getElementById('seasonBonus');
+            
+            if (seasonInfoElement && seasonBonusElement) {
+                const season = seasons[currentSeason];
+                seasonInfoElement.textContent = `${season.emoji} ${season.name} ${currentMonth}月`;
+                
+                const bonusPercent = Math.round((season.bonus - 1) * 100);
+                const bonusText = bonusPercent >= 0 ? `+${bonusPercent}%` : `${bonusPercent}%`;
+                seasonBonusElement.textContent = bonusText;
+            }
+        }
+
+        function updateCurrentCityInfo() {
+            // 現在地情報の更新（実装省略）
+        }
+
+        function updateBuyButton() {
+            const buyButton = document.getElementById('buyButton');
+            if (!gameStarted) {
+                buyButton.disabled = true;
+                return;
+            }
+            
+            const player = players[currentPlayerIndex];
+            const city = cities[player.position];
+            
+            if (city.owner === null && player.money >= city.price) {
+                buyButton.disabled = false;
+                buyButton.textContent = `${city.name}を購入 (${city.price.toLocaleString()}円)`;
+            } else {
+                buyButton.disabled = true;
+                buyButton.textContent = '購入不可';
+            }
+        }
+
+        // 音楽機能
+        function initAudioContext() {
+            if (!audioContext) {
+                audioContext = new (window.AudioContext || window.webkitAudioContext)();
+                masterGain = audioContext.createGain();
+                masterGain.connect(audioContext.destination);
+                masterGain.gain.setValueAtTime(0.3, audioContext.currentTime);
+            }
+        }
+
+        function stopAllOscillators() {
+            currentOscillators.forEach(osc => {
+                try {
+                    osc.stop();
+                } catch (e) {
+                    // オシレータが既に停止している場合のエラーを無視
+                }
+            });
+            currentOscillators = [];
+        }
+
+        function playNote(frequency, duration, waveType = 'sine', volume = 0.3, delay = 0) {
+            if (!audioContext) return;
+            
+            const oscillator = audioContext.createOscillator();
+            const gainNode = audioContext.createGain();
+            
+            oscillator.frequency.setValueAtTime(frequency, audioContext.currentTime + delay);
+            oscillator.type = waveType;
+            
+            gainNode.gain.setValueAtTime(0, audioContext.currentTime + delay);
+            gainNode.gain.linearRampToValueAtTime(volume, audioContext.currentTime + delay + 0.1);
+            gainNode.gain.exponentialRampToValueAtTime(0.001, audioContext.currentTime + delay + duration);
+            
+            oscillator.connect(gainNode);
+            gainNode.connect(masterGain);
+            
+            oscillator.start(audioContext.currentTime + delay);
+            oscillator.stop(audioContext.currentTime + delay + duration);
+            
+            currentOscillators.push(oscillator);
+        }
+
+        // 複数の音楽トラック定義
+        const musicTracks = [
+            {
+                name: "陽気な旅路",
+                melody: [
+                    {freq: 523.25, dur: 0.5}, // C5
+                    {freq: 587.33, dur: 0.5}, // D5
+                    {freq: 659.25, dur: 0.5}, // E5
+                    {freq: 698.46, dur: 0.5}, // F5
+                    {freq: 783.99, dur: 1.0}, // G5
+                    {freq: 659.25, dur: 0.5}, // E5
+                    {freq: 698.46, dur: 0.5}, // F5
+                    {freq: 783.99, dur: 1.5}  // G5
+                ],
+                bass: [
+                    {freq: 261.63, dur: 2.0}, // C4
+                    {freq: 293.66, dur: 2.0}, // D4
+                    {freq: 329.63, dur: 2.0}, // E4
+                ]
+            },
+            {
+                name: "のんびり散歩",
+                melody: [
+                    {freq: 440.00, dur: 0.8}, // A4
+                    {freq: 493.88, dur: 0.8}, // B4
+                    {freq: 523.25, dur: 0.8}, // C5
+                    {freq: 587.33, dur: 1.2}, // D5
+                    {freq: 523.25, dur: 0.8}, // C5
+                    {freq: 493.88, dur: 0.8}, // B4
+                    {freq: 440.00, dur: 1.6}, // A4
+                ],
+                bass: [
+                    {freq: 220.00, dur: 3.2}, // A3
+                    {freq: 261.63, dur: 3.2}, // C4
+                ]
+            },
+            {
+                name: "賑やかな街",
+                melody: [
+                    {freq: 659.25, dur: 0.3}, // E5
+                    {freq: 698.46, dur: 0.3}, // F5
+                    {freq: 783.99, dur: 0.6}, // G5
+                    {freq: 880.00, dur: 0.3}, // A5
+                    {freq: 783.99, dur: 0.3}, // G5
+                    {freq: 698.46, dur: 0.6}, // F5
+                    {freq: 659.25, dur: 0.6}, // E5
+                    {freq: 783.99, dur: 1.2}, // G5
+                ],
+                bass: [
+                    {freq: 329.63, dur: 1.8}, // E4
+                    {freq: 293.66, dur: 1.8}, // D4
+                    {freq: 261.63, dur: 1.8}, // C4
+                ]
+            },
+            {
+                name: "静かな夜",
+                melody: [
+                    {freq: 523.25, dur: 1.0}, // C5
+                    {freq: 493.88, dur: 0.5}, // B4
+                    {freq: 440.00, dur: 1.5}, // A4
+                    {freq: 493.88, dur: 0.5}, // B4
+                    {freq: 523.25, dur: 0.5}, // C5
+                    {freq: 587.33, dur: 1.0}, // D5
+                    {freq: 523.25, dur: 2.0}, // C5
+                ],
+                bass: [
+                    {freq: 261.63, dur: 3.0}, // C4
+                    {freq: 220.00, dur: 3.5}, // A3
+                ]
+            }
+        ];
+
+        function playMelody() {
+            if (!audioContext || !isPlaying) return;
+            
+            // ランダムまたは順次選択
+            if (isRandomMode) {
+                currentTrackIndex = Math.floor(Math.random() * musicTracks.length);
+            } else {
+                currentTrackIndex = (currentTrackIndex + 1) % musicTracks.length;
+            }
+            
+            const currentTrack = musicTracks[currentTrackIndex];
+            debug(`🎵 再生中: ${currentTrack.name}`);
+            
+            // 選択されたトラックからメロディーと伴奏を取得
+            const melody = currentTrack.melody;
+            const bass = currentTrack.bass;
+
+            let time = 0;
+            
+            // メインメロディー演奏
+            melody.forEach(note => {
+                playNote(note.freq, note.dur, 'triangle', 0.4, time);
+                time += note.dur;
+            });
+            
+            // ベース演奏
+            let bassTime = 0;
+            bass.forEach(note => {
+                playNote(note.freq, note.dur, 'sine', 0.2, bassTime);
+                bassTime += note.dur;
+            });
+            
+            // ハーモニー演奏
+            let harmonyTime = 0;
+            melody.forEach(note => {
+                playNote(note.freq * 0.75, note.dur, 'square', 0.15, harmonyTime);
+                harmonyTime += note.dur;
+            });
+            
+            // パーカッション効果
+            for (let i = 0; i < 16; i++) {
+                const noiseNode = audioContext.createBufferSource();
+                const buffer = audioContext.createBuffer(1, 1024, audioContext.sampleRate);
+                const data = buffer.getChannelData(0);
+                
+                for (let j = 0; j < 1024; j++) {
+                    data[j] = Math.random() * 2 - 1;
+                }
+                
+                noiseNode.buffer = buffer;
+                const noiseGain = audioContext.createGain();
+                noiseGain.gain.setValueAtTime(0.05, audioContext.currentTime + i * 0.5);
+                noiseGain.gain.exponentialRampToValueAtTime(0.001, audioContext.currentTime + i * 0.5 + 0.1);
+                
+                noiseNode.connect(noiseGain);
+                noiseGain.connect(masterGain);
+                noiseNode.start(audioContext.currentTime + i * 0.5);
+                noiseNode.stop(audioContext.currentTime + i * 0.5 + 0.1);
+            }
+            
+            // 次のトラックをスケジュール（トラックの長さに基づいて）
+            if (isPlaying) {
+                const totalDuration = Math.max(
+                    melody.reduce((sum, note) => sum + note.dur, 0),
+                    bass.reduce((sum, note) => sum + note.dur, 0)
+                ) * 1000;
+                
+                musicTimeout = setTimeout(() => {
+                    playMelody();
+                }, totalDuration + 2000); // 2秒の間隔を追加
+            }
+        }
+
+        function toggleMusic() {
+            const musicButton = document.getElementById('musicButton');
+            
+            if (!isPlaying) {
+                initAudioContext();
+                isPlaying = true;
+                musicButton.textContent = '🔇 音楽OFF';
+                playMelody();
+                debug('音楽開始');
+            } else {
+                isPlaying = false;
+                stopAllOscillators();
+                if (musicTimeout) {
+                    clearTimeout(musicTimeout);
+                    musicTimeout = null;
+                }
+                musicButton.textContent = '🎵 音楽ON';
+                debug('音楽停止');
+            }
+        }
+
+        // マウスホイールでのズーム機能
+        document.getElementById('gameBoard').addEventListener('wheel', function(event) {
+            event.preventDefault();
+            
+            if (event.deltaY < 0) {
+                // 上にスクロール = ズームイン
+                zoomIn();
+            } else {
+                // 下にスクロール = ズームアウト
+                zoomOut();
+            }
+        });
+
+        // 新機能：季節手動変更
+        function changeSeason() {
+            const seasonKeys = Object.keys(seasons);
+            const currentIndex = seasonKeys.indexOf(currentSeason);
+            const nextIndex = (currentIndex + 1) % seasonKeys.length;
+            currentSeason = seasonKeys[nextIndex];
+            
+            // 月も対応して変更
+            currentMonth = seasons[currentSeason].months[0];
+            
+            updateSeasonDisplay();
+            showSeasonChangeMessage();
+            debug(`手動で季節を変更: ${seasons[currentSeason].name}`);
+        }
+
+        // 新機能：都市情報表示
+        function showCityInfo() {
+            if (!gameStarted || players.length === 0) {
+                alert('ゲームを開始してから使用してください');
+                return;
+            }
+            
+            const player = players[currentPlayerIndex];
+            const city = cities[player.position];
+            const region = getRegionByPrefecture(city.prefecture);
+            const specialty = regionalSpecialties[region];
+            const attraction = touristAttractions[city.name];
+            
+            let infoHTML = `
+                <div class="city-info-display" style="
+                    position: fixed; top: 50%; left: 50%; transform: translate(-50%, -50%);
+                    background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+                    padding: 25px; border-radius: 20px; color: white;
+                    box-shadow: 0 15px 40px rgba(0,0,0,0.4); z-index: 2000;
+                    max-width: 450px; border: 3px solid #FFD700;
+                ">
+                    <h3 style="margin: 0 0 15px 0; text-align: center; color: #FFD700;">
+                        📍 ${city.name} (${city.kana})
+                    </h3>
+                    <div style="margin: 10px 0;"><strong>都道府県:</strong> ${city.prefecture}</div>
+                    <div style="margin: 10px 0;"><strong>地域:</strong> ${region}</div>
+                    <div style="margin: 10px 0;"><strong>物件価格:</strong> ${city.price.toLocaleString()}円</div>
+                    <div style="margin: 10px 0;"><strong>収入:</strong> ${city.income.toLocaleString()}円/ターン</div>
+            `;
+            
+            if (specialty) {
+                infoHTML += `
+                    <div style="margin: 15px 0; padding: 10px; background: rgba(255,255,255,0.1); border-radius: 10px;">
+                        <strong>🍎 地域特産品:</strong><br>
+                        ${specialty.items.join('、')}
+                        <br><small>収入ボーナス: +${Math.round((specialty.bonus - 1) * 100)}%</small>
+                    </div>
+                `;
+            }
+            
+            if (attraction) {
+                const seasonMatch = attraction.season === 'all' || attraction.season === currentSeason;
+                infoHTML += `
+                    <div style="margin: 15px 0; padding: 10px; background: rgba(255,215,0,0.2); border-radius: 10px;">
+                        <strong>📷 観光名所:</strong><br>
+                        ${attraction.attraction}
+                        <br><small>観光収入: ${attraction.bonus.toLocaleString()}円</small>
+                        ${seasonMatch ? '<br><span style="color: #90EE90;">✓ 現在がベストシーズンです！</span>' : ''}
+                    </div>
+                `;
+            }
+            
+            infoHTML += `
+                <button onclick="this.parentElement.remove()" style="
+                    display: block; margin: 15px auto 0; padding: 10px 25px;
+                    background: #FF6B35; color: white; border: none; border-radius: 10px;
+                    cursor: pointer; font-size: 16px;
+                ">閉じる</button>
+                </div>
+            `;
+            
+            const infoDiv = document.createElement('div');
+            infoDiv.innerHTML = infoHTML;
+            document.body.appendChild(infoDiv);
+        }
+
+        // 初期化
+        document.addEventListener('DOMContentLoaded', function() {
+            updateZoomDisplay();
+        });
+    </script>
+</body>
+</html>

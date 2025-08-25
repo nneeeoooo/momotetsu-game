@@ -1,0 +1,151 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>桃太郎電鉄風ゲーム & プロジェクト分析</title>
+    <style>
+        body {
+            font-family: 'Hiragino Kaku Gothic ProN', 'ヒラギノ角ゴ ProN W3', 'メイリオ', Meiryo, sans-serif;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            min-height: 100vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin: 0;
+            padding: 20px;
+        }
+
+        .container {
+            background: white;
+            border-radius: 20px;
+            padding: 50px;
+            box-shadow: 0 20px 40px rgba(0,0,0,0.2);
+            text-align: center;
+            max-width: 600px;
+        }
+
+        h1 {
+            color: #2c3e50;
+            font-size: 32px;
+            margin-bottom: 20px;
+        }
+
+        .subtitle {
+            color: #7f8c8d;
+            font-size: 18px;
+            margin-bottom: 40px;
+        }
+
+        .game-link, .summary-link {
+            display: inline-block;
+            padding: 20px 40px;
+            margin: 15px;
+            border-radius: 15px;
+            text-decoration: none;
+            font-size: 20px;
+            font-weight: bold;
+            transition: all 0.3s ease;
+            min-width: 200px;
+        }
+
+        .game-link {
+            background: linear-gradient(135deg, #ff6b6b 0%, #ee5a24 100%);
+            color: white;
+            box-shadow: 0 8px 20px rgba(238, 90, 36, 0.3);
+        }
+
+        .game-link:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 12px 30px rgba(238, 90, 36, 0.4);
+        }
+
+        .summary-link {
+            background: linear-gradient(135deg, #5f27cd 0%, #341f97 100%);
+            color: white;
+            box-shadow: 0 8px 20px rgba(95, 39, 205, 0.3);
+        }
+
+        .summary-link:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 12px 30px rgba(95, 39, 205, 0.4);
+        }
+
+        .description {
+            background: #f8f9fa;
+            padding: 30px;
+            border-radius: 15px;
+            margin: 30px 0;
+            border-left: 5px solid #3498db;
+        }
+
+        .description h3 {
+            color: #2c3e50;
+            margin-bottom: 15px;
+        }
+
+        .description p {
+            color: #5a6c7d;
+            line-height: 1.6;
+            margin-bottom: 10px;
+        }
+
+        .footer {
+            margin-top: 40px;
+            color: #95a5a6;
+            font-size: 14px;
+        }
+
+        .emoji {
+            font-size: 24px;
+            margin-right: 10px;
+        }
+
+        @media (max-width: 600px) {
+            .container {
+                padding: 30px 20px;
+            }
+            
+            .game-link, .summary-link {
+                display: block;
+                margin: 15px 0;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <h1>🎮 桃太郎電鉄風ゲーム プロジェクト</h1>
+        <p class="subtitle">ゲーム体験 & 開発プロセスの振り返り</p>
+
+        <div class="description">
+            <h3>📝 このプロジェクトについて</h3>
+            <p>桃太郎電鉄風のボードゲームを改良し、より良いものにしようと挑戦したプロジェクトです。</p>
+            <p>実際のゲームとその開発過程での学びをまとめています。</p>
+        </div>
+
+        <a href="momotetsu-fixed.html" class="game-link">
+            <span class="emoji">🚄</span>ゲームで遊ぶ
+        </a>
+
+        <a href="game-project-summary.html" class="summary-link">
+            <span class="emoji">📚</span>開発の振り返りを見る
+        </a>
+
+        <div class="description">
+            <h3>🎯 ゲーム内容</h3>
+            <p><strong>桃太郎電鉄風ゲーム</strong>: 日本全国を旅しながら物件を購入し、お金を稼ぐボードゲーム</p>
+            <p><strong>特徴</strong>: 正確な日本地図、季節システム、地域特産品、観光地情報など</p>
+            
+            <h3>📖 開発の振り返り</h3>
+            <p><strong>プロジェクト分析</strong>: 小学生でも分かる言葉で、なぜうまくいかなかったかをまとめています</p>
+            <p><strong>学んだこと</strong>: ソフトウェア開発で大切なことを、料理作りの例で説明</p>
+        </div>
+
+        <div class="footer">
+            <p>🔧 技術: HTML, CSS, JavaScript</p>
+            <p>📅 作成: 2025年</p>
+        </div>
+    </div>
+</body>
+</html>

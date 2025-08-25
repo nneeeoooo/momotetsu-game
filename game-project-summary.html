@@ -1,0 +1,314 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>ゲーム作りの失敗体験記 - 小学生向け簡単まとめ</title>
+    <style>
+        body {
+            font-family: 'Hiragino Kaku Gothic ProN', 'ヒラギノ角ゴ ProN W3', 'メイリオ', Meiryo, sans-serif;
+            line-height: 1.8;
+            max-width: 800px;
+            margin: 0 auto;
+            padding: 20px;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            min-height: 100vh;
+        }
+
+        .container {
+            background: white;
+            border-radius: 20px;
+            padding: 40px;
+            box-shadow: 0 20px 40px rgba(0,0,0,0.1);
+        }
+
+        h1 {
+            color: #2c3e50;
+            text-align: center;
+            font-size: 28px;
+            margin-bottom: 30px;
+            border-bottom: 3px solid #3498db;
+            padding-bottom: 15px;
+        }
+
+        h2 {
+            color: #e74c3c;
+            font-size: 22px;
+            margin-top: 35px;
+            margin-bottom: 15px;
+            padding: 10px;
+            background: linear-gradient(90deg, #ffe6e6 0%, #fff5f5 100%);
+            border-left: 5px solid #e74c3c;
+            border-radius: 5px;
+        }
+
+        h3 {
+            color: #27ae60;
+            font-size: 18px;
+            margin-top: 25px;
+            margin-bottom: 10px;
+            padding: 8px 12px;
+            background: linear-gradient(90deg, #e8f5e8 0%, #f0f9f0 100%);
+            border-left: 4px solid #27ae60;
+            border-radius: 5px;
+        }
+
+        p, li {
+            color: #34495e;
+            font-size: 16px;
+            margin-bottom: 12px;
+        }
+
+        ul {
+            padding-left: 25px;
+        }
+
+        li {
+            margin-bottom: 8px;
+        }
+
+        .emoji-large {
+            font-size: 24px;
+            margin-right: 10px;
+        }
+
+        .step-box {
+            background: #f8f9fa;
+            border: 2px solid #dee2e6;
+            border-radius: 15px;
+            padding: 20px;
+            margin: 20px 0;
+            position: relative;
+        }
+
+        .step-number {
+            background: #3498db;
+            color: white;
+            width: 30px;
+            height: 30px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-weight: bold;
+            position: absolute;
+            top: -15px;
+            left: 20px;
+        }
+
+        .step-title {
+            font-weight: bold;
+            color: #2c3e50;
+            font-size: 18px;
+            margin-left: 40px;
+            margin-bottom: 10px;
+        }
+
+        .step-content {
+            margin-left: 20px;
+            color: #555;
+        }
+
+        .arrow {
+            color: #e74c3c;
+            font-weight: bold;
+            font-size: 18px;
+        }
+
+        .example-box {
+            background: #fff3cd;
+            border: 1px solid #ffeaa7;
+            border-radius: 10px;
+            padding: 15px;
+            margin: 15px 0;
+        }
+
+        .example-label {
+            font-weight: bold;
+            color: #856404;
+            margin-bottom: 5px;
+        }
+
+        .lesson-box {
+            background: linear-gradient(135deg, #74b9ff 0%, #0984e3 100%);
+            color: white;
+            padding: 25px;
+            border-radius: 15px;
+            margin: 30px 0;
+            text-align: center;
+        }
+
+        .lesson-box h3 {
+            color: white;
+            background: none;
+            border: none;
+            margin: 0 0 15px 0;
+            padding: 0;
+        }
+
+        .highlight {
+            background: #fff3cd;
+            padding: 3px 6px;
+            border-radius: 4px;
+            font-weight: bold;
+        }
+
+        .conclusion {
+            background: linear-gradient(135deg, #fd79a8 0%, #fdcb6e 100%);
+            color: white;
+            padding: 25px;
+            border-radius: 15px;
+            font-size: 18px;
+            text-align: center;
+            font-weight: bold;
+            margin-top: 30px;
+        }
+
+        @media print {
+            body {
+                background: white;
+            }
+            .container {
+                box-shadow: none;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <h1>🎮 ゲーム作りの失敗体験記 - 小学生向け簡単まとめ</h1>
+
+        <h2><span class="emoji-large">🎮</span>何を作ろうとしたの？</h2>
+        <p><strong>桃太郎電鉄みたいなゲーム</strong>を もっと良くしようとしました！</p>
+        <ul>
+            <li>日本地図をきれいにする</li>
+            <li>キャラクターの動きを分かりやすくする</li>
+            <li>いろんな楽しい機能を追加する</li>
+        </ul>
+
+        <h2><span class="emoji-large">📝</span>どんな風に作業したの？</h2>
+
+        <div class="step-box">
+            <div class="step-number">1</div>
+            <div class="step-title">🗾 地図をきれいにした</div>
+            <div class="step-content">
+                <p>「日本の形をもっと正確に描こう！」</p>
+                <p class="arrow">→ 地図はきれいになったけど、重くなっちゃった</p>
+            </div>
+        </div>
+
+        <div class="step-box">
+            <div class="step-number">2</div>
+            <div class="step-title">🚉 駅の位置を直した</div>
+            <div class="step-content">
+                <p>「駅が重なってるから、ちゃんと離そう！」</p>
+                <p class="arrow">→ 重なりは無くなったけど、変な場所に駅ができた</p>
+            </div>
+        </div>
+
+        <div class="step-box">
+            <div class="step-number">3</div>
+            <div class="step-title">🚄 線路を描いた</div>
+            <div class="step-content">
+                <p>「駅と駅を線路でつなごう！」</p>
+                <p class="arrow">→ 線路は描けたけど、ゲームと関係なかった</p>
+            </div>
+        </div>
+
+        <div class="step-box">
+            <div class="step-number">4</div>
+            <div class="step-title">✨ キラキラ動きを追加</div>
+            <div class="step-content">
+                <p>「キャラクターが動く時に、キラキラさせよう！」</p>
+                <p class="arrow">→ キラキラはきれいだけど、ゲームは面白くならなかった</p>
+            </div>
+        </div>
+
+        <div class="step-box">
+            <div class="step-number">5</div>
+            <div class="step-title">🎯 操作しやすくした</div>
+            <div class="step-content">
+                <p>「ボタンを押しやすくしよう！」</p>
+                <p class="arrow">→ 押しやすくなったけど、まだつまらない</p>
+            </div>
+        </div>
+
+        <div class="step-box">
+            <div class="step-number">6</div>
+            <div class="step-title">🌸🍎 季節や食べ物を追加</div>
+            <div class="step-content">
+                <p>「春夏秋冬や、地域の美味しい食べ物を入れよう！」</p>
+                <p class="arrow">→ いっぱい機能ができたけど、複雑すぎて分からなくなった</p>
+            </div>
+        </div>
+
+        <h2><span class="emoji-large">😅</span>なんで失敗したの？</h2>
+
+        <h3>1. いっぺんにたくさんやりすぎた</h3>
+        <div class="example-box">
+            <div class="example-label">例え話:</div>
+            <p>宿題を6個同時にやろうとした</p>
+            <p class="arrow">→ どれも中途半端になっちゃった</p>
+        </div>
+
+        <h3>2. 「面白いかどうか」を確認しなかった</h3>
+        <div class="example-box">
+            <div class="example-label">例え話:</div>
+            <p>料理を作る時に味見をしなかった</p>
+            <p class="arrow">→ 最後に食べたら美味しくなかった</p>
+        </div>
+
+        <h3>3. 難しすぎることをやろうとした</h3>
+        <div class="example-box">
+            <div class="example-label">例え話:</div>
+            <p>小学生が大学の勉強をしようとした</p>
+            <p class="arrow">→ 道具が足りなくて、うまくできなかった</p>
+        </div>
+
+        <h3>4. 本当に大事なことを忘れた</h3>
+        <div class="example-box">
+            <div class="example-label">例え話:</div>
+            <p>ケーキを飾ることばかり考えて、味を良くするのを忘れた</p>
+            <p class="arrow">→ 見た目はきれいだけど、美味しくないケーキになった</p>
+        </div>
+
+        <h2><span class="emoji-large">🤔</span>次はどうすればいいの？</h2>
+
+        <h3>🐌 1つずつ、ゆっくりやる</h3>
+        <ul>
+            <li>1回に1つだけ改善する</li>
+            <li>できたら「面白くなったかな？」って確認する</li>
+            <li>面白くなったら、次の改善に進む</li>
+        </ul>
+
+        <h3>🚶‍♂️ 簡単なことから始める</h3>
+        <ul>
+            <li>最初は小さな変更だけする</li>
+            <li>うまくいったら、だんだん大きな変更をする</li>
+        </ul>
+
+        <h3>👫 友達に聞いてみる</h3>
+        <ul>
+            <li>「このゲーム面白い？」って聞く</li>
+            <li>「どこが つまらない？」って聞く</li>
+            <li>友達の意見を聞いて直す</li>
+        </ul>
+
+        <div class="lesson-box">
+            <h3><span class="emoji-large">📚</span>今回学んだこと</h3>
+            <ul style="text-align: left; display: inline-block;">
+                <li><span class="highlight">たくさん機能 = 面白い</span> じゃない</li>
+                <li><span class="highlight">少しずつ作って確認</span> が大事</li>
+                <li><span class="highlight">見た目より、遊んで楽しい</span> が一番大事</li>
+                <li><span class="highlight">友達の意見</span> を聞くのが大事</li>
+            </ul>
+        </div>
+
+        <div class="conclusion">
+            <strong>結論:</strong> ゲーム作りは、美味しい料理を作るのと同じ。<br>
+            いっぺんにたくさんの材料を入れるより、<br>
+            少しずつ味を確かめながら作る方がいいんだね！
+        </div>
+    </div>
+</body>
+</html>
